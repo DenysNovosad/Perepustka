@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Документи — перепустка</title>
+<meta name="theme-color" content="#d3e2bc">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f4;color:#171816;font-family:Arial,Helvetica,sans-serif}.app{width:min(100%,480px);min-height:100vh;margin:auto;padding:32px 18px 105px}h1{font-size:32px;letter-spacing:-1px;margin:0 0 22px;font-weight:700}.card{overflow:hidden;border-radius:20px;background:#e9edda;box-shadow:0 5px 18px #48523920;position:relative}.top{padding:28px 24px 20px;position:relative}.watermark{position:absolute;right:45px;top:110px;width:230px;height:230px;border:5px double #9faa812d;border-radius:50%;display:grid;place-items:center;color:#8c98722e;font-size:90px;pointer-events:none}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:relative}.heading h2{font-size:29px;line-height:1.08;letter-spacing:-.6px;margin:0;font-weight:600}.number{width:65px;height:65px;border-radius:50%;background:#c6d7ac;display:grid;place-items:center;font-size:42px;flex:none}.details{display:grid;grid-template-columns:1fr 125px;gap:12px;margin-top:23px;position:relative}.fields{font-size:16px;line-height:1.28}.field{margin-bottom:16px}.field strong{display:block;font-weight:600}.photo{height:158px;border:1.5px solid #b4c28d;border-radius:7px;background:#f5f5f0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;color:#858c79;font-size:12px;text-align:center}.photo svg{width:55px;height:55px;stroke:#a4ac98}.university{position:relative;border-top:1px solid #b2c289;margin-top:6px;padding-top:17px;font-size:16px;line-height:1.3}.ticker{background:#78a72f;color:white;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;padding:8px 0}.ticker span{display:inline-block;animation:scroll 18s linear infinite}@keyframes scroll{to{transform:translateX(-50%)}}.name{padding:20px 24px 30px;font-size:30px;line-height:1.13;letter-spacing:-.5px}.nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:min(calc(100% - 28px),452px);display:flex;justify-content:space-around;padding:11px 4px 9px;border-radius:30px;background:#ffffffdf;box-shadow:0 3px 20px #30464a22;backdrop-filter:blur(12px)}.nav-item{color:#708084;text-align:center;font-size:10px;min-width:58px}.nav-item.active{color:#2878ac}.nav svg{display:block;width:25px;height:25px;margin:0 auto 4px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}@media(max-width:360px){.app{padding-inline:12px}.top{padding-inline:18px}.heading h2{font-size:25px}.details{grid-template-columns:1fr 105px}.photo{height:145px}.fields{font-size:14px}}@media(prefers-reduced-motion:reduce){.ticker span{animation:none}}
+
+/* Keep the pass and navigation within the visible screen. */
+html,body{height:100%;overflow:hidden}
+.app{height:100dvh;min-height:0;overflow:hidden;padding:clamp(12px,3vh,32px) 18px 76px}
+h1{margin-bottom:clamp(10px,2vh,22px);font-size:clamp(25px,4vh,32px)}
+.top{padding-top:clamp(12px,3vh,28px);padding-bottom:clamp(10px,2vh,20px)}
+.details{margin-top:clamp(10px,2.5vh,23px)}
+.field{margin-bottom:clamp(6px,1.6vh,16px)}
+.photo{height:clamp(105px,18vh,158px)}
+.university{padding-top:clamp(8px,1.7vh,17px)}
+.ticker{padding:4px 0;font-size:13px;line-height:1}
+.name{padding:clamp(10px,2vh,20px) 24px clamp(12px,3vh,30px);font-size:clamp(22px,3.5vh,30px)}
+.nav{bottom:0;width:min(100%,480px);border-radius:24px 24px 0 0;padding-bottom:max(9px,env(safe-area-inset-bottom))}
+.nav-item.active{color:#60b4e6}
+.nav-item.active svg{background:#dce6e8;border-radius:50%;box-sizing:content-box;padding:5px 13px;margin-top:-5px;margin-bottom:-1px}
+@media(max-height:600px){.heading h2{font-size:22px}.number{width:45px;height:45px;font-size:30px}.fields,.university{font-size:13px}.photo{height:85px}.photo svg{width:35px;height:35px}.name{font-size:20px}.watermark{width:150px;height:150px;top:70px;font-size:60px}}
+
+/* Pass proportions and navigation based on the supplied reference. */
+.app{padding-top:clamp(8px,1.2vh,14px)}
+h1{font-size:24px;letter-spacing:-.5px;margin-bottom:12px}
+.card{border-radius:14px}
+.top{padding:18px 18px 12px}
+.heading h2{font-size:23px;line-height:1.08}
+.number{width:52px;height:52px;font-size:35px}
+.details{grid-template-columns:1fr 95px;gap:10px;margin-top:14px}
+.fields{font-size:13px;line-height:1.2}
+.field{margin-bottom:9px}
+.photo{height:120px;font-size:11px}
+.photo svg{width:42px;height:42px}
+.university{font-size:13px;margin-top:1px;padding-top:10px}
+.watermark{right:40px;top:78px;width:165px;height:165px;font-size:65px}
+.name{padding:12px 18px 18px;font-size:23px;line-height:1.1}
+.nav{bottom:0;width:min(calc(100% - 18px),462px);border-radius:30px;padding:5px 4px max(5px,env(safe-area-inset-bottom));align-items:stretch}
+.nav-item{min-width:0;flex:1;border-radius:999px;padding:5px 1px;font-size:10px}
+.nav-item.active{background:#dce6e8;color:#60b4e6}
+.nav-item.active svg{background:none;border-radius:0;box-sizing:border-box;padding:0;margin:0 auto 4px}
+@media(max-height:600px){.top{padding-top:10px;padding-bottom:8px}.heading h2{font-size:20px}.number{width:42px;height:42px;font-size:29px}.details{margin-top:8px}.field{margin-bottom:5px}.photo{height:85px}.university{padding-top:6px}.name{padding-top:8px;padding-bottom:10px;font-size:19px}}
+
+/* Brighter pass and a subtle active navigation highlight. */
+.card{background:#eff6d9;box-shadow:0 7px 22px rgba(48,65,31,.28),0 2px 7px rgba(48,65,31,.16)}
+.nav-item.active{background:rgba(211,225,229,.48);color:#55a8d9}
+
+.card{background:#d3e2bc}
+.watermark{border:0;color:#668f50;opacity:.16}
+.watermark svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+h1{font-weight:600}
+.heading h2{font-weight:400;letter-spacing:-.35px}
+.fields,.university,.name{font-weight:400}
+.field strong{font-weight:400}
+.ticker{font-weight:500}
+
+[hidden]{display:none!important}
+.app{overflow-y:auto;overscroll-behavior:contain}
+.nav-item{display:block;text-decoration:none;font-family:inherit;line-height:normal}
+.nav-item:focus-visible{outline:2px solid #55a8d9;outline-offset:-2px}
+.profile-card,.profile-list{background:#fff;border-radius:18px;box-shadow:0 3px 8px #30464a12}
+.profile-card{padding:20px 16px;text-align:center;color:#183747}
+.avatar{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;background:#dce1e4;color:#343980;display:grid;place-items:center;font-size:34px}
+.profile-name{margin:0;color:#343980;font-size:25px;font-weight:400}
+.profile-email{margin:8px 0 16px;font-size:16px;overflow-wrap:anywhere}
+.profile-details{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;border-top:1px solid #edf0ef;padding-top:16px}
+.profile-details dt{color:#87959a;font-size:12px;margin-bottom:7px}
+.profile-details dd{margin:0;font-size:16px;overflow-wrap:anywhere}
+.profile-list{margin-top:16px;overflow:hidden}
+.profile-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;color:#183747;font-size:17px}
+.profile-row+.profile-row{border-top:1px solid #e5e9e8}
+.profile-row svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.profile-row .value{margin-left:auto;color:#8c9a9e;font-size:15px}
+.profile-row .chevron{margin-left:auto;color:#9caaad;font-size:25px;line-height:1}
+.profile-row .value+.chevron{margin-left:0}
+.version{text-align:center;color:#879297;font-size:13px;margin:20px 0}
+.placeholder{color:#6e7e80;font-size:16px}
+@media(max-height:650px){.profile-card{padding:12px 16px}.avatar{width:65px;height:65px;font-size:26px;margin-bottom:8px}.profile-name{font-size:21px}.profile-email{margin:5px 0 10px}.profile-details{padding-top:10px}.profile-list{margin-top:10px}.profile-row{min-height:45px;padding:8px 14px}.version{margin:10px 0}}
+
+/* Compact profile proportions, matching the reference. */
+.profile-card{padding:16px 16px 18px}
+.profile-details{margin:0;padding-top:14px}
+.profile-details dt{margin:0 0 6px}
+.profile-details dd{line-height:1.2}
+
+/* Restore the original document typography. */
+#documents h1{font-weight:700}
+#documents .heading h2{font-weight:600}
+#documents .field strong{font-weight:600}
+#documents .ticker{font-weight:600}
+
+.services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.service-card{min-height:110px;padding:16px 13px;background:#fff;border-radius:16px;box-shadow:0 3px 9px #30464a18;color:#343980;font-size:16px;line-height:1.08}
+.service-card svg{display:block;width:31px;height:31px;margin-bottom:10px;fill:none;stroke:#65b894;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+.schedule-header{display:flex;align-items:center;justify-content:space-between}.schedule-tools{color:#16a0cb;font-size:25px;letter-spacing:12px}.schedule-month{font-size:19px;margin:12px 0}.schedule-days{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;margin-bottom:16px}.schedule-day{border:0;background:none;padding:4px 0;color:#75878c;font:inherit;cursor:pointer}.schedule-day span{display:grid;place-items:center;margin:6px auto 0;width:34px;height:34px;color:#253238;border-radius:50%}.schedule-day.selected span{background:#079fd4;color:white}.lesson{background:#fff;border-radius:18px;box-shadow:0 3px 8px #30464a12;margin-bottom:16px;padding:16px;display:flex;gap:12px;color:#174e65}.lesson-number{flex:none;width:29px;height:29px;border-radius:50%;background:#f0f3f3;color:#6f7d80;display:grid;place-items:center}.lesson-content{min-width:0}.lesson-time{color:#87979a;font-weight:600;font-size:15px}.lesson-title{font-size:20px;line-height:1.28;margin:8px 0;font-weight:600}.lesson-teacher{color:#89999e;font-size:17px;margin:0 0 9px}.badges{display:flex;gap:7px;flex-wrap:wrap}.badge{border-radius:20px;background:#f1f3f3;color:#819094;padding:5px 9px;font-size:13px}.badge.lab{background:#e9e7f4;color:#343980}
+
+/* Keep the schedule controls fixed while lessons scroll. */
+.app:has(#schedule:not([hidden])){overflow:hidden;display:flex;flex-direction:column}
+#schedule:not([hidden]){display:flex;flex-direction:column;min-height:0;flex:1}
+.schedule-header,.schedule-month,.schedule-days{flex:none}
+#lessons{overflow-y:auto;overscroll-behavior:contain;min-height:0;flex:1;padding:2px 1px 12px;scrollbar-width:thin}
+.lesson{min-height:clamp(180px,23vh,224px);padding:16px 18px;gap:13px;margin-bottom:16px}
+.lesson-title{font-size:clamp(18px,2.5vh,22px);line-height:1.3;margin:9px 0}
+.lesson-teacher{font-size:clamp(15px,2vh,18px);line-height:1.25;margin-bottom:9px}
+.badges{max-width:290px}.badge:last-child{flex-basis:auto}
+
+.schedule-month-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
+.schedule-modes{display:flex;align-items:center;background:#eef1f1;border-radius:999px;padding:2px;flex:none;color:#283336;font-size:14px}
+.schedule-modes span{display:grid;place-items:center;width:49px;height:30px;border-radius:999px}
+.schedule-modes .selected{background:#fff;color:#159fc7;box-shadow:0 1px 4px #0002}
+
+.watermark img{width:100%;height:100%;object-fit:contain}
+
+.profile-action{width:100%;border:0;background:transparent;text-align:left;font:inherit;cursor:pointer}.editor-backdrop{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:20;padding:16px}.editor{background:white;border-radius:18px;padding:20px;width:min(100%,420px);max-height:90dvh;overflow:auto;color:#183747}.editor h2{margin:0 0 14px}.editor label{display:block;margin:10px 0;font-size:14px}.editor input{display:block;width:100%;margin-top:4px;padding:9px;border:1px solid #b8c6c3;border-radius:7px;font:inherit}.editor-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}.editor-actions button{border:0;border-radius:8px;padding:10px 14px;cursor:pointer}.editor-actions button[type=submit]{background:#168cae;color:white}.photo img{width:100%;height:100%;object-fit:cover;border-radius:5px}
+</style>
+</head>
+<body>
+<main class="app">
+<section id="documents" data-page><h1>Документи</h1>
+<article class="card" aria-label="Шаблон перепустки в гуртожиток">
+<div class="top">
+<div class="watermark" aria-hidden="true"><img src="logo.svg" alt=""></div>
+<div class="heading"><h2>Перепустка<br>в гуртожиток</h2><div class="number" aria-label="Номер гуртожитку: 11">11</div></div>
+<div class="details"><div class="fields"><div class="field"><strong>Гуртожиток:</strong>[номер, адреса]</div><div class="field"><strong>Кімната:</strong>[номер кімнати]</div><div class="field"><strong>Дійсний до:</strong>[дд.мм.рррр]</div></div><div class="photo" aria-label="Місце для фотографії"><svg viewBox="0 0 64 64" fill="none" stroke-width="2"><circle cx="32" cy="21" r="11"/><path d="M12 57c1-13 9-21 20-21s19 8 20 21"/></svg><span>Місце для фото</span></div></div>
+<div class="university">Національний університет<br>«Львівська політехніка»</div>
+</div>
+<div class="ticker" aria-hidden="true"><span>Перепустка дійсна до [дд.мм.рррр]　•　Перепустка дійсна до [дд.мм.рррр]　•　Перепустка дійсна до [дд.мм.рррр]　•　Перепустка дійсна до [дд.мм.рррр]　•　</span></div>
+<div class="name">[Ім’я]<br>[По батькові]<br>[Прізвище]</div>
+</article></section>
+<section id="profile" data-page hidden><h1>Профіль</h1>
+<div class="profile-card"><div class="avatar" aria-hidden="true">ІП</div><h2 class="profile-name">[Ім’я Прізвище]</h2><p class="profile-email">[електронна пошта]</p><dl class="profile-details"><div><dt>ІНСТИТУТ</dt><dd>[назва]</dd></div><div><dt>ГРУПА</dt><dd>[група]</dd></div><div><dt>ФОРМА</dt><dd>[форма]</dd></div></dl></div>
+<div class="profile-list"><button type="button" class="profile-row profile-action" id="open-editor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-13.4 7.9L3 21l1.5-4.4A9 9 0 1 1 21 11.5Z"/><path d="M9.5 9a2.5 2.5 0 1 1 4.1 1.9c-1.1.9-1.6 1.3-1.6 2.6M12 16.5h.01"/></svg><span>Підтримка в Діскорд</span><span class="chevron" aria-hidden="true">›</span></button><div class="profile-row"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9Z"/></svg><span>Мова</span><span class="value">Українська</span><span class="chevron" aria-hidden="true">›</span></div></div>
+<div class="profile-list"><div class="profile-row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M13 8l4 4-4 4M8 12h9"/></svg><span>Вийти</span><span class="chevron" aria-hidden="true">›</span></div></div><p class="version">[версія]</p></section>
+<section id="home" data-page hidden><h1>Головна</h1><p class="placeholder">Розділ у розробці.</p></section>
+<section id="schedule" data-page hidden><div class="schedule-header"><h1>Розклад</h1><div class="schedule-tools" aria-hidden="true">⌕ ☷</div></div><div class="schedule-month-row"><div class="schedule-month" id="schedule-month"></div><div class="schedule-modes" aria-label="Режими розкладу"><span class="selected" title="Тиждень">Т</span><span title="Семестр">С</span><span title="Місяць">М</span></div></div><div class="schedule-days" id="schedule-days" aria-label="Дні поточного тижня"></div><div id="lessons"></div></section>
+<section id="services" data-page hidden><h1>Сервіси</h1><div class="services-grid">
+<div class="service-card"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="3" width="20" height="26" rx="2"/><path d="M15 29v-8h6v8M18 9h.1M23 9h.1M23 14h.1"/><circle cx="8" cy="10" r="6"/><path d="M8 7v6M5 10h6"/></svg>Поселення<br>вступників</div>
+<div class="service-card"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="19" height="26" rx="2"/><path d="M15 29v-8h6v8M18 9h.1M23 9h.1M23 14h.1M3 13h13M12 9l4 4-4 4"/></svg>Поселення<br>студентів</div>
+<div class="service-card"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h20v11c0 7-4 11-10 14C10 26 6 22 6 15V4ZM11 4l5 18L21 4M4 17c7 3 17 3 24 0M6 26 25 8M7 8l18 18"/></svg>Сервіси Колегії та профкому</div>
+</div></section>
+</main>
+<nav class="nav" aria-label="Розділи застосунку">
+<a href="#home" class="nav-item"><svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3z"/><path d="M9 20v-7h6v7"/></svg> Головна</a>
+<a href="#documents" class="nav-item active" aria-current="page"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v5h4M8 12h8M8 16h8"/></svg> Документи</a>
+<a href="#schedule" class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg> Розклад</a>
+<a href="#services" class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg> Сервіси</a>
+<a href="#profile" class="nav-item"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c0-5 3-8 7-8 2.2 0 4 .7 5.2 2"/><circle cx="18" cy="18" r="2.2"/><path d="M18 14.3v1.3M18 20.4v1.3M14.3 18h1.3M20.4 18h1.3M15.4 15.4l.9.9M19.7 19.7l.9.9M20.6 15.4l-.9.9M16.3 19.7l-.9.9"/></svg> Профіль</a>
+</nav>
+<div class="editor-backdrop" id="editor-modal" hidden><div class="editor" role="dialog" aria-modal="true" aria-labelledby="editor-title"><h2 id="editor-title">Дані перепустки</h2><form id="pass-form"><label>Номер та адреса гуртожитку<input name="dorm" placeholder="Номер, адреса"></label><label>Номер у кружечку<input name="number" placeholder="11"></label><label>Кімната<input name="room"></label><label>Дійсний до<input name="expiry" type="date"></label><label>Ім’я<input name="first"></label><label>По батькові<input name="middle"></label><label>Прізвище<input name="last"></label><label>Фото<input name="photo" type="file" accept="image/*"></label><p id="editor-error" role="alert"></p><div class="editor-actions"><button type="button" id="close-editor">Скасувати</button><button type="submit">Зберегти</button></div></form></div></div>
+<script>
+(function(){
+ const storageKey='testPassData';
+ const modal=document.getElementById('editor-modal'), form=document.getElementById('pass-form'), error=document.getElementById('editor-error');
+ let data={}; try { data=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}; } catch(e) { data={}; }
+ const fields=document.querySelectorAll('#documents .field');
+ const photo=document.querySelector('#documents .photo'); const originalPhoto=photo.innerHTML;
+ function applyPass(){
+  const expiry=data.expiry ? data.expiry.split('-').reverse().join('.') : '[дд.мм.рррр]';
+  [data.dorm||'[номер, адреса]',data.room||'[номер кімнати]',expiry].forEach((v,i)=>{fields[i].lastChild.textContent=v});
+  const number=document.querySelector('#documents .number'); number.textContent=data.number||'11'; number.setAttribute('aria-label','Номер гуртожитку: '+number.textContent);
+  const name=document.querySelector('#documents .name'); name.replaceChildren(); [data.first||'[Ім’я]',data.middle||'[По батькові]',data.last||'[Прізвище]'].forEach((v,i)=>{if(i)name.append(document.createElement('br'));name.append(document.createTextNode(v))});
+  document.querySelector('#documents .ticker span').textContent=Array(4).fill('Перепустка дійсна до '+expiry+'　•　').join('');
+  if(data.photo){photo.replaceChildren();const img=document.createElement('img');img.src=data.photo;img.alt='Фото власника перепустки';photo.append(img)}else photo.innerHTML=originalPhoto;
+ }
+ function closeEditor(){modal.hidden=true;document.getElementById('open-editor').focus()}
+ document.getElementById('open-editor').addEventListener('click',()=>{for(const key of ['dorm','number','room','expiry','first','middle','last'])form.elements[key].value=data[key]||'';form.elements.photo.value='';error.textContent='';modal.hidden=false;form.elements.dorm.focus()});
+ document.getElementById('close-editor').addEventListener('click',closeEditor);
+ modal.addEventListener('click',e=>{if(e.target===modal)closeEditor()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeEditor()});
+ form.addEventListener('submit',async e=>{e.preventDefault();error.textContent='';const next={...data};for(const key of ['dorm','number','room','expiry','first','middle','last'])next[key]=form.elements[key].value.trim();const file=form.elements.photo.files[0];if(file){if(!file.type.startsWith('image/')){error.textContent='Оберіть файл зображення.';return}if(file.size>3*1024*1024){error.textContent='Оберіть фото розміром до 3 МБ.';return}try{next.photo=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)})}catch{error.textContent='Не вдалося прочитати фото.';return}}try{localStorage.setItem(storageKey,JSON.stringify(next))}catch{error.textContent='Не вдалося зберегти дані. Спробуйте менше фото або інший браузер.';return}data=next;applyPass();closeEditor();location.hash='documents'});
+ applyPass();
+ const pages = Array.from(document.querySelectorAll('[data-page]'));
+ const links = Array.from(document.querySelectorAll('.nav a'));
+ const lessons = [
+  ['2','10:05 - 11:25','Нейромережеві технології і системи','Олійник Олександр Олександрович','II підгрупа'],
+  ['3','11:40 - 13:00','Інформаційні технології розумного підприємства','Івасів Станіслав Степанович','II підгрупа'],
+  ['3','11:40 - 13:00','Нейромережеві технології і системи','Олійник Олександр Олександрович','I підгрупа']
+ ];
+ let selected = new Date(); let dateKey = '';
+ function renderSchedule(){
+  const today = new Date(); dateKey = today.toDateString();
+  const month = new Intl.DateTimeFormat('uk-UA',{month:'long',year:'numeric'}).format(selected).replace(' р.','');
+  document.getElementById('schedule-month').textContent = month.charAt(0).toUpperCase()+month.slice(1);
+  const monday = new Date(selected.getFullYear(),selected.getMonth(),selected.getDate() - (selected.getDay()+6)%7);
+  const days = document.getElementById('schedule-days'); days.replaceChildren();
+  ['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].forEach((label,i)=>{
+   const d = new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+i);
+   const button = document.createElement('button'); button.type='button'; button.className='schedule-day'+(d.toDateString()===selected.toDateString()?' selected':'');
+   button.setAttribute('aria-label',new Intl.DateTimeFormat('uk-UA',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d));
+   if(d.toDateString()===today.toDateString()) button.setAttribute('aria-current','date');
+   button.setAttribute('aria-pressed',String(d.toDateString()===selected.toDateString()));
+   button.append(document.createTextNode(label)); const num=document.createElement('span'); num.textContent=d.getDate(); button.append(num);
+   button.addEventListener('click',()=>{selected=d; renderSchedule()}); days.append(button);
+  });
+  document.getElementById('lessons').innerHTML=lessons.map(([n,time,title,teacher,group])=>`<article class="lesson"><div class="lesson-number">${n}</div><div class="lesson-content"><div class="lesson-time">${time}</div><h2 class="lesson-title">${title}</h2><p class="lesson-teacher">${teacher}</p><div class="badges"><span class="badge lab">⚗ Лабораторна</span><span class="badge">♧ ${group}</span><span class="badge">⌾ Офлайн</span></div></div></article>`).join('');
+ }
+ renderSchedule();
+ window.addEventListener('focus',()=>{if(new Date().toDateString()!==dateKey){selected=new Date();renderSchedule()}});
+ setInterval(()=>{if(new Date().toDateString()!==dateKey){selected=new Date();renderSchedule()}},60000);
+ function showPage(){
+  const requested = location.hash.slice(1);
+  const current = pages.some(page => page.id === requested) ? requested : 'documents';
+  pages.forEach(page => { page.hidden = page.id !== current; });
+  links.forEach(link => { const active = link.getAttribute('href') === '#' + current; link.classList.toggle('active', active); if(active) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current'); });
+  document.querySelector('.app').scrollTop = 0;
+  document.title = (links.find(link => link.classList.contains('active'))?.textContent.trim() || 'Документи') + ' — перепустка';
+ }
+ window.addEventListener('hashchange',showPage); showPage();
+})();
+</script><script>if ('serviceWorker' in navigator && location.protocol !== 'file:') window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.error));</script>
+</body>
+</html>
+
