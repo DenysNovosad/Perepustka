@@ -175,9 +175,18 @@ html,body{background:#fff;color-scheme:light}
  let data={}; try { data=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}; } catch(e) { data={}; }
  const fields=document.querySelectorAll('#documents .field');
  const photo=document.querySelector('#documents .photo'); const originalPhoto=photo.innerHTML;
+ function transliterate(value){
+  const map={'а':'a','б':'b','в':'v','г':'h','ґ':'g','д':'d','е':'e','є':'ie','ж':'zh','з':'z','и':'y','і':'i','ї':'i','й':'i','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'kh','ц':'ts','ч':'ch','ш':'sh','щ':'shch','ю':'iu','я':'ia','ь':'','ʼ':'',"'":'', '’':'','-':'-'};
+  const initial={'є':'ye','ї':'yi','й':'y','ю':'yu','я':'ya'};
+  let beginning=true, result='';
+  for(const ch of value.toLocaleLowerCase('uk')){if(/[a-z0-9]/.test(ch)){result+=ch;beginning=false}else if(ch in map){result+=(beginning && initial[ch])||map[ch];if(ch!=='ь'&&ch!=="'"&&ch!=='’'&&ch!=='ʼ') beginning=ch==='-'}else if(/\s/.test(ch)){beginning=true}}
+  return result;
+ }
  function applyPass(){
   const profileName = [data.first, data.last].filter(Boolean).join(' ');
   document.querySelector('.profile-name').textContent = profileName || '[Ім’я Прізвище]';
+  const firstLatin=transliterate(data.first || ''), lastLatin=transliterate(data.last || '');
+  document.querySelector('.profile-email').textContent = firstLatin && lastLatin ? `${firstLatin}.${lastLatin}.oi.2023@lpnu.ua` : '[електронна пошта]';
   document.querySelector('.avatar').textContent = ([data.first, data.last].filter(Boolean).map(v => Array.from(v)[0]).join('').toLocaleUpperCase('uk') || 'ІП');
   const expiry=data.expiry ? data.expiry.split('-').reverse().join('.') : '[дд.мм.рррр]';
   [data.dorm||'[номер, адреса]',data.room||'[номер кімнати]',expiry].forEach((v,i)=>{fields[i].lastChild.textContent=v});
